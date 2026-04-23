@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familia Ramirez Ortega</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Conexion activa con Spring Boot</p>
+                <h1>Panel de integrantes de la familia</h1>
+                <p class="hero-copy">
+                    Este front consume el backend desde la ruta <code>/api/integrantes</code> y permite listar,
+                    registrar, editar y eliminar integrantes.
+                </p>
+            </div>
+            <div class="hero-card">
+                <span class="status-dot"></span>
+                <div>
+                    <p class="status-label">API</p>
+                    <strong id="api-status">Verificando...</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <h2 id="form-title">Nuevo integrante</h2>
+                    <button id="cancel-edit" class="ghost-button hidden" type="button">Cancelar edicion</button>
+                </div>
+
+                <form id="member-form" class="member-form">
+                    <input id="member-id" type="hidden">
+
+                    <label>
+                        Nombre
+                        <input id="nombre" name="nombre" type="text" required maxlength="50">
+                    </label>
+
+                    <label>
+                        Apellido
+                        <input id="apellido" name="apellido" type="text" required maxlength="50">
+                    </label>
+
+                    <label>
+                        Fecha de nacimiento
+                        <input id="fechaNacimiento" name="fechaNacimiento" type="date" required>
+                    </label>
+
+                    <label>
+                        Signo zodiacal
+                        <input id="signoZod" name="signoZod" type="text" maxlength="30">
+                    </label>
+
+                    <label>
+                        Telefono
+                        <input id="telefono" name="telefono" type="text" maxlength="15">
+                    </label>
+
+                    <label>
+                        Direccion
+                        <input id="direccion" name="direccion" type="text" maxlength="100">
+                    </label>
+
+                    <label>
+                        Parentesco
+                        <input id="parentesco" name="parentesco" type="text" maxlength="50">
+                    </label>
+
+                    <label>
+                        Sexo
+                        <select id="sexo" name="sexo">
+                            <option value="">Selecciona una opcion</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Nacionalidad
+                        <input id="nacionalidad" name="nacionalidad" type="text" maxlength="50">
+                    </label>
+
+                    <label>
+                        Foto
+                        <input id="foto" name="foto" type="text" maxlength="255" placeholder="assets/familia.jpg">
+                    </label>
+
+                    <button class="primary-button" type="submit" id="submit-button">Guardar integrante</button>
+                </form>
+            </section>
+
+            <section class="panel list-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="list-label">Integrantes registrados</p>
+                        <h2 id="member-count">0 integrantes</h2>
+                    </div>
+                    <button id="refresh-button" class="ghost-button" type="button">Actualizar lista</button>
+                </div>
+
+                <p id="message" class="message" aria-live="polite"></p>
+                <div id="member-list" class="member-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
